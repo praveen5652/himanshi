@@ -1,0 +1,364 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, 
+                #0a0101 0%, 
+                #050327 40%, 
+                #0a0b3a 75%, 
+                #02051a 100%);
+            min-height: 100vh;
+            color: white;
+            position: relative;
+        }
+        .star {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #fff;
+            clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+            filter: drop-shadow(0 0 5px #87ceeb);
+            animation: twinkle 2s infinite alternate;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .star:hover {
+            transform: scale(1.5);
+            filter: drop-shadow(0 0 15px #fff) drop-shadow(0 0 30px #87ceeb);
+        }
+        @keyframes twinkle {
+            0% {
+                opacity: 0.5;
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px #87ceeb);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+                filter: drop-shadow(0 0 15px #fff) drop-shadow(0 0 30px #87ceeb);
+            }
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px #87ceeb);
+            }
+        }
+        .star.small {
+            width: 8px;
+            height: 8px;
+            box-shadow: 0 0 6px #fff;
+        }
+        .star.medium {
+            width: 12px;
+            height: 12px;
+            box-shadow: 0 0 10px #fff, 0 0 20px #87ceeb;
+        }
+        .star.large {
+            width: 18px;
+            height: 18px;
+            box-shadow: 0 0 15px #fff, 0 0 30px #87ceeb, 0 0 45px #4169e1;
+        }
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg') no-repeat center / cover;
+            box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.3), inset 0 0 40px 5px rgba(255, 255, 255, 0.2);
+            animation: moonRotate 40s linear infinite;
+            filter: brightness(0.9) contrast(1.2);
+        }
+        .moon::before {
+            content:'';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 15%, transparent 60%);
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        @keyframes moonRotate {
+            from { background-position: center 0; }
+            to { background-position: center 100%; }
+        }
+        
+        .clouds {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: 
+                radial-gradient(ellipse at 20% 100%, rgba(135, 206, 235, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 100%, rgba(135, 206, 235, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 100%, rgba(135, 206, 235, 0.3) 0%, transparent 50%);
+            animation: cloudFloat 15s ease-in-out infinite;
+        }
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+        }
+        .love-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            max-width: 90%;
+        }
+        .love-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #fff, #ffd700, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 3s ease-in-out infinite alternate;
+        }
+        @keyframes titleShine {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.3); }
+        }
+        .love-message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .love-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .love-btn {
+            padding: 12px 24px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+        }
+        .musicControlBtn {
+                display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fff;
+        }
+        .switch {
+        font-size: 0.875rem;
+  position: relative;
+  display: inline-block;
+  width: 9em;
+  height: 2.6em;
+}
+.musicControlBtn input {
+  display: none;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.musicControlBtn input:checked + .slider .ball {
+  box-shadow: 10px 10px 100px #7f8996;
+}
+
+.musicControlBtn input:checked + .slider .title {
+  left: 40%;
+}
+
+.musicControlBtn input:checked + .slider {
+  background-color: #610fe4;
+}
+
+.musicControlBtn input:focus + .slider {
+  box-shadow: 10px 10px 100px #7f8996;
+}
+
+.musicControlBtn input:checked + .slider .ball {
+  left: 72%;
+  transform: rotate(360deg);
+  box-shadow: none;
+  outline: 6px solid rgba(255, 255, 255, 0.278);
+}
+
+.musicControlBtn .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #313033;
+  transition: all 0.4s;
+  border-radius: 30px;
+}
+
+.musicControlBtn .slider .title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 600;
+  transition: all 0.4s;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.musicControlBtn .slider .ball {
+  background-color: #fff;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  position: absolute;
+  left: -1px;
+  transition: 0.4s;
+}
+
+.musicControlBtn .slider .ball .icon {
+  position: absolute;
+  top: 58%;
+  left: 53%;
+  transform: translate(-50%, -50%);
+  color: #313033;
+  font-size: 12px;
+}
+        .star-tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            max-width: 200px;
+            text-align: center;
+        }
+        .star-tooltip.show {
+            opacity: 1;
+        }
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffeb3b;
+            animation: firefly 6s infinite ease-in-out;
+        }
+        @keyframes firefly {
+            0%, 100% { 
+                opacity: 0.3; 
+                transform: translateY(0px) translateX(0px); 
+            }
+            25% { 
+                opacity: 1; 
+                transform: translateY(-20px) translateX(10px); 
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: translateY(-40px) translateX(-5px); 
+            }
+            75% { 
+                opacity: 1; 
+                transform: translateY(-20px) translateX(15px); 
+            }
+        }
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #fff, transparent);
+            animation: shoot 3s linear infinite;
+        }
+        @keyframes shoot {
+            0% {
+                transform: translateX(-100px) translateY(0px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100vw) translateY(-100px);
+                opacity: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .love-title {
+                font-size: 2rem;
+            }
+            .love-message {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            .love-btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            .moon {
+                width: 80px;
+                height: 80px;
+            }
+            .moon::before {
+                width: 100px;
+                height: 100px;
+            }
+        }
+        .floating-heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatHeart 3s ease-out forwards;
+        }
+        @keyframes floatHeart {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(180deg);
+            }
+        }
+        .pulse-heart {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 30px;
+            color: #ff69b4;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /*--- AUDIO STYLE (hidden) ---*/
+        #romanticMusic {
+            display: none; /* Hide the default controls, music will play in background */
+        }
+    
